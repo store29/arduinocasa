@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kits Arduino & Robotique</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#12292b;--mut:#5b7173;--teal:#00979d;--dark:#00595c;--soft:#eaf6f6;--line:#d3e5e6;--sun:#f7c948;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b1c;--ink:#e6f2f2;--mut:#9bb5b6;--soft:#14292b;--line:#244244}}
+:root[data-theme="dark"]{--bg:#0e1b1c;--ink:#e6f2f2;--mut:#9bb5b6;--soft:#14292b;--line:#244244}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dark);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--dark);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 5vw}
+header b{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-right:auto}
+header b span{color:var(--sun)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.cartbtn{background:var(--teal);color:#fff;border:0;border-radius:99px;padding:8px 18px;font-weight:600}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:10px 20px;font-weight:600}
+.btn:hover{background:var(--dark)}
+.hero{background:var(--teal);padding:32px 5vw;position:relative}
+.slide{display:none;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;max-width:1100px;margin:auto}
+.slide.on{display:grid}
+.slide .ph{background:#fff;border-radius:12px;padding:12px;aspect-ratio:1/1;max-height:430px;margin:auto;width:100%}
+.slide img{width:100%;height:100%;object-fit:contain}
+.slide h1{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:0 0 12px;font-weight:800;color:#fff}
+.slide p{color:#e3f6f6;margin:0 0 20px;max-width:46ch}
+.slide .pr{font-size:28px;font-weight:800;color:var(--sun);margin-bottom:16px}
+.slide .btn{background:var(--sun);color:#12292b}
+.nav{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.nav button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0}
+.nav button.on{background:#fff}
+.arr{position:absolute;top:45%;background:#ffffffcc;border:0;border-radius:50%;width:40px;height:40px;font-size:20px}
+main{max-width:1100px;margin:auto;padding:40px 5vw}
+h2{font-size:32px;font-weight:800;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column}
+.card .im{background:#fff;aspect-ratio:4/3;padding:8px}
+.card img{width:100%;height:100%;object-fit:contain}
+.card .tx{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:19px;line-height:1.2}
+.card small{color:var(--mut)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.card .row b{font-size:20px;color:var(--dark)}
+@media(prefers-color-scheme:dark){.card .row b{color:var(--sun)}}
+.out{color:#b3261e;font-weight:600}
+aside{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;transform:translateX(100%);transition:transform .25s;z-index:20;overflow:auto}
+aside.open{transform:none}
+aside label{display:block;margin:10px 0 2px;font-weight:600}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit;background:var(--bg);color:var(--ink)}
+.line{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+#admin{display:none;background:var(--soft);border-top:4px solid var(--teal)}
+#admin table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-x:auto}
+#admin td,#admin th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+footer{padding:24px 5vw;color:var(--mut);text-align:center}
+@media(max-width:700px){.slide.on{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style></head><body>
+<header><b>Maker<span>Kits</span></b><button class="cartbtn" id="cb">Panier (0)</button></header>
+
+<section class="hero" aria-label="Produits phares">
+ <button class="arr" id="pv" style="left:8px" aria-label="Précédent">‹</button>
+ <button class="arr" id="nx" style="right:8px" aria-label="Suivant">›</button>
+ <div id="slides"></div><div class="nav" id="dots"></div>
+</section>
+
+<main>
+ <h2>Tous les kits</h2>
+ <div class="grid" id="grid"></div>
+</main>
+
+<main id="admin">
+ <h2>Espace admin</h2>
+ <label>Code admin<input type="password" id="key"></label>
+ <p><button class="btn" id="lo">Voir les commandes</button></p>
+ <div id="orders"></div>
+ <h2 style="margin-top:28px">Ajouter ou modifier un produit</h2>
+ <p>Si l’identifiant existe déjà, le produit est mis à jour (stock compris).</p>
+ <div class="grid" id="pf"></div>
+ <p><button class="btn" id="sv">Enregistrer le produit</button> <span id="am"></span></p>
+</main>
+
+<aside id="drawer" aria-label="Panier">
+ <h2>Votre commande</h2><div id="lines"></div>
+ <p class="line"><b>Total</b><b id="tot">0 MAD</b></p>
+ <label>Nom complet<input id="n"></label>
+ <label>Téléphone<input id="t" type="tel"></label>
+ <label>Ville<input id="v"></label>
+ <label>Adresse<input id="a"></label>
+ <p><button class="btn" id="go">Envoyer la commande</button> <button class="btn" id="cl" style="background:var(--mut)">Fermer</button></p>
+ <p id="msg" role="status"></p>
+</aside>
+<footer>Paiement à la livraison · Livraison partout au Maroc</footer>
+
+<script>
+// Collez ici l’URL de votre application web Google Apps Script (finit par /exec).
+const API="";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MAD=n=>Number(n).toLocaleString("fr-FR")+" MAD";
+const demo=[
+{id:"BRAS-4DOF",nom:"Kit bras robotique 4 axes",categorie:"Robotique",prix:650,stock:8,image:"images/bras.jpeg",description:"Bras mécanique 4 axes avec joysticks, pour carte Arduino."},
+{id:"CNC-3AXES",nom:"Kit CNC 3 axes",categorie:"CNC",prix:520,stock:5,image:"images/cnc.jpeg",description:"3 moteurs pas à pas, shield CNC, drivers et fins de course."},
+{id:"CAR-4WD",nom:"Kit voiture robot 4 roues",categorie:"Robotique",prix:480,stock:12,image:"images/voiture.jpeg",description:"Carte Uno, capteur ultrason, Bluetooth et télécommande."}];
+let P=[],cart={},cur=0,timer;
+
+async function post(d){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(d)});return r.json()}
+async function load(){
+ try{P=API?await (await fetch(API)).json():demo}catch(e){P=demo}
+ render();
+}
+function render(){
+ $("#grid").innerHTML=P.map(p=>`<article class="card"><div class="im"><img src="${esc(p.image)}" alt="${esc(p.nom)}"></div><div class="tx"><small>${esc(p.categorie)}</small><h3>${esc(p.nom)}</h3><small>${esc(p.description)}</small><div class="row"><b>${MAD(p.prix)}</b>${p.stock>0?`<button class="btn" data-add="${esc(p.id)}">Ajouter</button>`:`<span class="out">Épuisé</span>`}</div></div></article>`).join("");
+ const f=P.filter(p=>p.image).slice(0,4);
+ $("#slides").innerHTML=f.map((p,i)=>`<div class="slide${i==cur?" on":""}"><div class="ph"><img src="${esc(p.image)}" alt="${esc(p.nom)}"></div><div><h1>${esc(p.nom)}</h1><p>${esc(p.description)}</p><div class="pr">${MAD(p.prix)}</div>${p.stock>0?`<button class="btn" data-add="${esc(p.id)}">Commander</button>`:"<b>Épuisé</b>"}</div></div>`).join("");
+ $("#dots").innerHTML=f.map((_,i)=>`<button class="${i==cur?"on":""}" data-go="${i}" aria-label="Diapo ${i+1}"></button>`).join("");
+ drawCart();
+}
+function go(i){const n=document.querySelectorAll(".slide").length;if(!n)return;cur=(i+n)%n;render()}
+function auto(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(()=>go(cur+1),5000)}
+function drawCart(){
+ const ids=Object.keys(cart);let t=0,c=0;
+ $("#lines").innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id);if(!p)return"";t+=p.prix*cart[id];c+=cart[id];return`<div class="line"><span>${esc(p.nom)} × ${cart[id]}</span><span>${MAD(p.prix*cart[id])} <button data-rm="${esc(id)}" aria-label="Retirer">✕</button></span></div>`}).join(""):"<p>Votre panier est vide. Ajoutez un kit pour commencer.</p>";
+ $("#tot").textContent=MAD(t);$("#cb").textContent=`Panier (${c})`;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.add){const p=P.find(x=>x.id==b.dataset.add);if((cart[p.id]||0)<p.stock)cart[p.id]=(cart[p.id]||0)+1;drawCart();$("#drawer").classList.add("open")}
+ if(b.dataset.rm){delete cart[b.dataset.rm];drawCart()}
+ if(b.dataset.go){go(+b.dataset.go);auto()}
+});
+$("#pv").onclick=()=>{go(cur-1);auto()};$("#nx").onclick=()=>{go(cur+1);auto()};
+$("#cb").onclick=()=>$("#drawer").classList.add("open");
+$("#cl").onclick=()=>$("#drawer").classList.remove("open");
+$("#go").onclick=async()=>{
+ const items=Object.keys(cart).map(id=>({id,qty:cart[id]}));
+ const o={action:"order",nom:$("#n").value.trim(),tel:$("#t").value.trim(),ville:$("#v").value.trim(),adresse:$("#a").value.trim(),items};
+ if(!items.length)return $("#msg").textContent="Ajoutez au moins un kit au panier.";
+ if(!o.nom||!o.tel||!o.adresse)return $("#msg").textContent="Renseignez votre nom, téléphone et adresse.";
+ if(!API)return $("#msg").textContent="Mode démo : ajoutez l’URL Google Apps Script pour recevoir les commandes.";
+ $("#msg").textContent="Envoi en cours…";
+ try{const r=await post(o);if(r.ok){cart={};$("#msg").textContent="Commande envoyée. Nous vous appelons pour confirmer.";await load()}else $("#msg").textContent=r.error||"Erreur, réessayez."}catch(e){$("#msg").textContent="Connexion impossible, réessayez."}
+};
+
+// Admin (adresse du site + #admin)
+const F=["id","nom","categorie","prix","stock","image","description"];
+$("#pf").innerHTML=F.map(k=>`<label>${k}<input id="f_${k}"></label>`).join("");
+function adm(){$("#admin").style.display=location.hash=="#admin"?"block":"none"}
+addEventListener("hashchange",adm);adm();
+$("#lo").onclick=async()=>{
+ if(!API)return $("#orders").textContent="Mode démo : pas de Google Sheet connecté.";
+ const r=await post({action:"orders",key:$("#key").value});
+ if(!r.ok)return $("#orders").textContent=r.error;
+ $("#orders").innerHTML="<table><tr><th>Date</th><th>Client</th><th>Tél</th><th>Ville</th><th>Adresse</th><th>Articles</th><th>Total</th></tr>"+r.orders.map(o=>`<tr>${o.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")+"</table>";
+};
+$("#sv").onclick=async()=>{
+ if(!API)return $("#am").textContent="Mode démo.";
+ const p={};F.forEach(k=>p[k]=$("#f_"+k).value.trim());
+ const r=await post({action:"save",key:$("#key").value,product:p});
+ $("#am").textContent=r.ok?"Enregistré.":r.error;if(r.ok)load();
+};
+load();auto();
+</script></body></html>
