@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kits Arduino, robotique et CNC complets. Livraison partout au Maroc, paiement à la livraison.">
+<title>ARDUINO CASA – Kits Arduino & Robotique au Maroc</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1d1a16;--mut:#6b6358;--pri:#d71920;--dark:#161616;--soft:#fff6dd;--line:#eadcc0;--sun:#ffd400;--red:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141211;--ink:#f3ede4;--mut:#b5aa9c;--soft:#221d19;--line:#3a332d;--red:#ff8a80}}
+:root[data-theme="dark"]{--bg:#141211;--ink:#f3ede4;--mut:#b5aa9c;--soft:#221d19;--line:#3a332d;--red:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dark);z-index:30}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.promo{background:var(--sun);color:#12292b;text-align:center;padding:6px 5vw;font-weight:600;font-size:14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:var(--dark);color:#fff;border-bottom:3px solid var(--pri);display:flex;align-items:center;gap:16px;padding:12px 5vw;flex-wrap:wrap}
+header b{font-size:26px;font-weight:800;letter-spacing:.02em;color:var(--sun)}
+header b span{color:#ff3030}
+.sb{position:relative;flex:1;min-width:220px;max-width:640px;margin:auto}
+.sb input{width:100%;padding:11px 16px;border-radius:99px;border:0;font:inherit;color:#12292b;background:#fff}
+#sug{position:absolute;left:0;right:0;top:46px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:none;z-index:5;box-shadow:0 8px 24px #0003}
+#sug button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 12px;color:inherit}
+#sug img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:6px}
+.cartbtn{background:var(--sun);color:#161616;border:0;border-radius:99px;padding:9px 18px;font-weight:600}
+.cats{background:var(--soft);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 5vw;overflow-x:auto}
+.cats button{background:none;border:0;border-radius:99px;padding:6px 16px;white-space:nowrap;color:var(--ink);font-weight:600}
+.cats button.on{background:var(--pri);color:#fff}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:600}
+.btn:hover{background:var(--dark)}
+.btn.alt{background:#25d366;color:#08210f}
+.btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{background:var(--pri);padding:28px 5vw;position:relative}
+.slide{display:none;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;max-width:1100px;margin:auto}
+.slide.on{display:grid}
+.slide .ph{background:#fff;border-radius:12px;padding:12px;aspect-ratio:1/1;max-height:380px;margin:auto;width:100%}
+.slide img{width:100%;height:100%;object-fit:contain}
+.slide h1{font-size:clamp(28px,4.5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800;color:#fff}
+.slide p{color:#ffe9e9;margin:0 0 16px;max-width:46ch}
+.slide .pr{font-size:28px;font-weight:800;color:var(--sun);margin-bottom:14px}
+.slide .btn{background:var(--sun);color:#12292b}
+.nav{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.nav button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0}
+.nav button.on{background:#fff}
+.arr{position:absolute;top:45%;background:#ffffffcc;border:0;border-radius:50%;width:40px;height:40px;font-size:20px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:1100px;margin:24px auto 0;padding:0 5vw}
+.trust div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft)}
+.trust b{display:block}
+.trust small{color:var(--mut)}
+main{max-width:1100px;margin:auto;padding:32px 5vw}
+h2{font-size:30px;font-weight:800;margin:0 0 16px}
+.shop{display:grid;grid-template-columns:220px 1fr;gap:24px}
+.flt{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--soft);align-self:start}
+.flt label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit;background:var(--bg);color:var(--ink)}
+.flt input[type=checkbox]{width:auto;margin-right:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.top select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.card .im{background:#fff;aspect-ratio:4/3;padding:8px;border:0;width:100%}
+.card img{width:100%;height:100%;object-fit:contain}
+.card .tx{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{margin:0;font-size:18px;line-height:1.2;cursor:pointer}
+.card small{color:var(--mut)}
+.badge{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;border-radius:6px;padding:2px 8px;font-weight:800;font-size:14px}
+.pp{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:6px}
+.pp b{font-size:20px;color:var(--pri)}
+@media(prefers-color-scheme:dark){.pp b{color:var(--sun)}}
+.pp s{color:var(--mut);font-size:14px}
+.ok{color:#1b7f3b;font-weight:600;font-size:14px}.low{color:#b26a00;font-weight:600;font-size:14px}.out{color:var(--red);font-weight:600;font-size:14px}
+.card .btn{margin-top:8px}
+dialog{border:0;border-radius:14px;padding:0;max-width:880px;width:94vw;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px;position:relative}
+.pd .big{background:#fff;border-radius:10px;padding:10px;aspect-ratio:1/1}
+.pd .big img{width:100%;height:100%;object-fit:contain}
+.th{display:flex;gap:8px;margin-top:8px}
+.th button{width:64px;height:64px;padding:2px;background:#fff;border:2px solid var(--line);border-radius:8px}
+.th button.on{border-color:var(--pri)}
+.th img{width:100%;height:100%;object-fit:contain}
+.pd h2{font-size:26px;margin:4px 0}
+.pd .pr{font-size:30px;font-weight:800;color:var(--pri)}
+@media(prefers-color-scheme:dark){.pd .pr{color:var(--sun)}}
+.sp{width:100%;border-collapse:collapse;margin-top:10px}
+.sp td{border-bottom:1px solid var(--line);padding:6px 4px}
+.sp td:first-child{color:var(--mut);width:40%}
+.x{position:absolute;right:12px;top:10px;border:0;background:var(--soft);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:18px}
+aside{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;transform:translateX(100%);transition:transform .25s;z-index:40;overflow:auto}
+aside.open{transform:none}
+aside label{display:block;margin:10px 0 2px;font-weight:600}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.q button{width:28px;height:28px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:6px}
+#admin{display:none;background:var(--soft);border-top:4px solid var(--pri);max-width:none}
+#admin>*{max-width:1100px;margin-left:auto;margin-right:auto}
+#admin table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-x:auto}
+#admin td,#admin th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+footer{background:var(--dark);color:#e8e1d6;padding:28px 5vw;display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:#fff}
+@media(max-width:800px){.shop,.pd,.slide.on{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+.btn{transition:background .15s}
+.card{transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 8px 22px #00595c26;transform:translateY(-2px)}
+.sk{height:300px;border-radius:10px;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--soft)}
+.steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;margin-bottom:8px}
+.steps b{display:block}
+.steps span{color:var(--mut)}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--dark);color:#fff;border-radius:99px;padding:10px 16px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:92vw}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:var(--sun);color:#12292b;border:0;border-radius:99px;padding:4px 12px;font-weight:600;white-space:nowrap}
+#up{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:20px;display:none;z-index:20}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}.card,#toast{transition:none}.card:hover{transform:none}}
+.fb{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}.fb:empty{display:none}
+#v2l[hidden]{display:none}
+</style></head><body>
+<div class="promo" id="promo">Livraison partout au Maroc · Paiement à la livraison</div>
+<header>
+ <b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>ARDUINO <span>CASA</span></b>
+ <div class="sb"><input id="q" type="search" placeholder="Rechercher un kit, une carte, un capteur…" aria-label="Rechercher" autocomplete="off"><div id="sug"></div></div>
+ <button class="cartbtn" id="cb">Panier (0)</button>
+</header>
+<nav class="cats" id="cats" aria-label="Catégories"></nav>
+
+<section class="hero" aria-label="Produits phares">
+ <button class="arr" id="pv" style="left:8px" aria-label="Précédent">‹</button>
+ <button class="arr" id="nx" style="right:8px" aria-label="Suivant">›</button>
+ <div id="slides"></div><div class="nav" id="dots"></div>
+</section>
+<div class="trust">
+ <div><b>Livraison gratuite</b><small id="tfree">À Casablanca, et dès 500 MAD partout</small></div>
+ <div><b>Paiement à la livraison</b><small>Vous payez en recevant le colis</small></div>
+ <div><b>Kits complets</b><small>Tout le matériel pour démarrer</small></div>
+ <div><b>Fiches détaillées</b><small>Contenu et caractéristiques de chaque kit</small></div>
+</div>
+
+<main>
+ <h2 id="ttl">Tous les produits</h2>
+ <div class="shop">
+  <div class="flt">
+   <b>Filtres</b>
+   <label for="mx">Prix maximum : <span id="mxv"></span></label><input id="mx" type="range" min="0" max="1000" value="1000">
+   <label><input type="checkbox" id="st">En stock seulement</label>
+  </div>
+  <div>
+   <div class="top"><span id="cnt"></span>
+    <select id="so" aria-label="Trier"><option value="pop">Pertinence</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>
+   <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  </div>
+ </div>
+</main>
+
+<main>
+ <h2>Comment commander ?</h2>
+ <div class="steps">
+  <div><b>Choisissez vos kits</b><span>Parcourez le catalogue, comparez les fiches et ajoutez au panier.</span></div>
+  <div><b>Validez la commande</b><span>Indiquez votre nom, téléphone et adresse, puis envoyez la commande.</span></div>
+  <div><b>Recevez et payez</b><span>Nous confirmons par téléphone, vous payez à la livraison.</span></div>
+ </div>
+ <h2 style="margin-top:32px">Questions fréquentes</h2>
+ <details><summary>Comment payer ma commande ?</summary><p>Le paiement se fait en espèces à la réception du colis.</p></details>
+ <details><summary>Combien coûte la livraison ?</summary><p id="shiptxt"></p></details>
+ <details><summary>Quel est le délai de livraison ?</summary><p>Casablanca : 24 h. Autres villes : de 24 h à 4 jours selon la distance. Nous vous appelons pour confirmer.</p></details>
+ <details><summary>Ces kits conviennent-ils aux débutants ?</summary><p>Oui, la plupart sont pensés pour apprendre. Le niveau est indiqué sur chaque fiche produit.</p></details>
+ <details><summary>Je ne sais pas quel kit choisir.</summary><p>Chaque fiche produit indique le contenu du kit, ses caractéristiques et son niveau pour vous aider à choisir.</p></details>
+</main>
+
+<main id="admin">
+ <h2>Espace admin</h2>
+ <label>Code admin<input type="text" id="key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+ <p><button class="btn" id="lo">Voir les commandes</button></p>
+ <div id="orders"></div>
+ <h2 style="margin-top:28px">Ajouter ou modifier un produit</h2>
+ <p>Si l’identifiant existe déjà, le produit est mis à jour (stock compris).</p>
+ <div class="grid" id="pf"></div>
+ <p><button class="btn" id="sv">Enregistrer le produit</button> <span id="am"></span></p>
+</main>
+
+<footer>
+ <div><b>ARDUINO CASA</b><br>Kits Arduino, robotique et CNC.</div>
+ <div><b>Commander</b><br>Paiement à la livraison<br>Livraison partout au Maroc</div>
+ <div id="ct" hidden><b>Appelez-nous</b><br><a id="tel" style="color:#fff;font-size:18px"></a></div>
+</footer>
+
+<dialog id="md" aria-label="Fiche produit"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="up" aria-label="Haut de page">↑</button>
+
+<aside id="drawer" aria-label="Panier">
+ <h2>Votre commande</h2><div id="lines"></div>
+ <div class="line"><span>Sous-total</span><span id="sub">0 MAD</span></div>
+ <div class="line"><span>Livraison</span><span id="shp">—</span></div>
+ <p class="line"><b>Total à payer</b><b id="tot">0 MAD</b></p>
+ <p class="fb" id="fb"></p>
+ <label>Nom complet<input id="n"></label>
+ <label>Téléphone<input id="t" type="tel"></label>
+ <label>Email (facultatif, pour recevoir la confirmation)<input id="em" type="email" autocomplete="email" placeholder="exemple@gmail.com"></label>
+ <label>Ville de livraison<input id="v" list="villes" autocomplete="off" placeholder="Tapez puis choisissez votre ville"></label><datalist id="villes"></datalist>
+ <label>Adresse<input id="a"></label>
+ <p><button class="btn" id="go">Envoyer la commande</button> <button class="btn gh" id="cl">Fermer</button></p>
+ <p id="msg" role="status"></p>
+</aside>
+
+<script>
+// 1) URL de l’application web Google Apps Script (finit par /exec)  2) Numéro de téléphone pour les appels, ex. "06 12 34 56 78" (laisser vide pour le masquer)
+const API="https://script.google.com/macros/s/AKfycbyHE0vivak9UHdBdL0vRtFIHGKBH1ul7EqlsdFyQsU1olhYZXZJBLgkSlsl_-H6rKxGhQ/exec",TEL="";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const MAD=n=>Number(n).toLocaleString("fr-FR")+" MAD";
+// Livraison : gratuite à Casablanca, et partout dès FREE_FROM MAD d’achat.
+// Tarifs par ville d’Atlas Livraison (atlaslivraison.ma). Format : prix -> villes séparées par ;
+const FREE_FROM=500;
+const TARIF={
+29:"Had soualem;Sidi rahal;Tamaris;Tit mellil;Ain harrouda;Bouskoura;Chellalat;Ville errahma;Dar bouazza;El helhal / lahraouine -casablanca",
+35:"Azzaba;Ouled ben rahmoun;Ounnana;Ben yakhlef;Beddouza;Inezgane;Sidi chiker - chichaoua;Berrechid;Tetouan;Ain bida - fes;Qrarma;Sanhaja;Ouislane;Mohammedia;El jadida;El mansouria;Zrizer;Ouled dahhou;Imi mqourn;Mazagan;Deroua;Sidi abdelaziz;Gzenaya;Ain erreggada;Temara;Meknes;Ouled boutabet;Rabat;Nouaceur;Zoualeth dkhissa;Ain tekki;Sidi bouhria;Lalla fatna;Douar boumaiz;Timoulilte;Marrakech;Bab marzouka;Ain beida - ouazzane;Bouznika;Mediouna;Fes;Tlet sidi bouguedra;Agadir;Ain salama;Ain el mediour;Masmouda;Tanger;El haouafate;Sale;Ouargui;El hajeb;Taddart-taza;Oulad moumna;Benslimane;Ain kerma;Ait melloul;Ain aicha;Kenitra;Ain seddaq;Sala al jadida;Mtouga;Had harara;Dcheira el jihadia;La nouvelle ville ibn batouta - tanger",
+39:"Smimou;Had kourt;Kabila;Sidi moussa lhamri;Assa;Sidi bouknadel;Tissint;Idaousmlal;El ouatia;Sidi zouine;Larbaa el aounat;Imouzzer kandar;Khouribga;Zaio;Mhamid ghizlane;Ouled said-beni mellal;Bab taza;Ajdir ( taza );Ajdir ( al hoceima );El kbab;Moulay yacoub;Zaouiat cheikh;Bouanane ( bouarfa );Boufakrane;Safi;Ain beni mathar;Sidi jaber;Oulmes;Karia ba mohamed;Dar boubker;Brikcha;Aït baha;Sidi bou othmane;Jorf lasfar;Tizi ouasli - taza;Jamaat shaim;Sidi taibi;Agdz;Gfifat;Kariat arekmane;El aïoun sidi mellouk;Ouled mbarek;Lalla mimouna;Sidi mokhtar;Foum zguid;Er-rich;Ouled ghanem;Timahdite;Bir mezoui;Tagounite;Chwiter;Oualidia;Bni bouayach;Aguelmouss;El gara;Ras el ma - fes;Ouled yaiche;Tagmoute;Sidi ifni;Farkhana;Khemis sahel - larache;Agourai;Settat;Tafersit;Foum oudi;Imouzzer marmoucha;Bhalil;Boukidan;Rommani;Ighoud;Laouamra - larache;Mirleft;Taznakht;Dar el kebdani;Sidi aissa-beni mellal;Chemmaia;Moulay idriss zerhoun;Sidi bouzid - chichaoua;Issaguen;Ifrane;Boulanouare;Tamegroute;Sidi hajjaj - settat;Kasbah el taher;Talsinnt-bouarfa;Ain allah;Dlalha;Teroual;Akka;Beni chiker;Khenichet;Sidi smail;Sabaa aiyoun;Dar ould zidouh;Boulemane;Ain cheggag;Ait kamara;Kamouni;Zoumi;Tanougha;Bounaamane;Tendrara;Tarfaya;Souira kedima;Ouled mrah;Tinejdad;Cabo negro;Kehf nsour;Ksar sghir;Moulay bouselham;Ghafsai;Tamraght;Lakhssas;Temsia;Sebt mzouda;Bni boufrah;Had oulad frej;Sidi addi;Hattane;Tazarine;Souihla;Ain chair- bouarfa;Douar belaagid;Ain dorij;El menzel;Imintanoute;Fam el hisn;Tafraout;Midar;Skhour rehamna;Khemis des zemamra;El hadj kaddour;Boujniba;Skoura;Tamelelt;Boumia;Ain sbit- rommani;Boudnib;Bouanane ( tétouan );Figuig;Ounara;Bouderbala;Oulad zmam;Goulmima;Ouled tayeb;Tamanar;Tlet el henchane;Tin mansour;Mejjat - chichaoua;Bni hadifa;Machlaoua - tanger;Sidi bouzid;Ain leuh;Sidi el ayedi;Nkob;Had bradia;Lahebichate;Lalla takerkoust;Ain defali;Ribate el kheir;Bouizakarne;Anzi;Beni ensar;Nzalet el adam;Aklim;Bni ayat;Zaida;Maaziz;Merzouga;Marina smir;Sidi redouane;Tagzert;Oulad jerrar;Bni tadjite;Bentayab;Had draa;Tighessaline;Lâayoune el marsa;Ouled moussa-beni mellal;Alnif;Talmest;Taghazout;Asjen;Tarrast;Mzoudia;Cité nouinouiche - tanger;Chraka - tanger;Messawer rasso;El haj kaddour;Oued amlil;El houmer - taroudant;Aoulouz;Sebt el guerdane;Oulad said;Lmhaya;Hassi bellal;Ait taleb - sefrou;Zag;Akka ighane;Ait erkha;Daouar sahrij;Asni;Moulay abdellah;Boumalne dades;Beni mellal;Aknoul;Tiddas;Ait ishaq;Sidi harazem;Oulad abbou;Ouahat sidi brahim;Mokrisset;Ighrem laalam;Sidi yahia zaers;Louizia;Ghazoua;Mejjat - meknès;Tiztoutine;Oulad ayad;Rissani;Larache;Sidi allal el bahraoui;Tissa;Birkouate;Tagadirt;Tnine chtouka;Massa;Ait hadi;Targuist;Sidi el abed;Moulay driss zerhoun;Sebt gzoula;Oulad berhil;Taliouine;Mehdia;Aoufous;Sidi abdellah ghiat",
+40:"Boumaiza;Mzefroune;Bni quolla",
+42:"Jerada;Afourar;Guisser;Asilah;Tinghir;Ait ourir;Drarga;Mqam tolba;Boulekhras;Skhirate;Issafen;Zeghanghane;Souk el arbaa du rharb;Bir jdid;Outat el haj;Ksar el-kébir;Berrakt erradi;Tahannaout;Tiznit;Arbaoua- ksar el kebir;Beni drar -oujda;Midelt;Oued laou;Chichaoua;Aghbal;Souk sebt oulad nemma;Bab berred;Tikiouine;Ain chqef;Kalaat bouqorra;Ain beida - chichaoua;El harhoura;Jorf el melha;Sidi bennour;Tan tan;El attaouia;Sidi bibi;Souk aam;Tameslouhte;Nador;Al hoceima;Sidi yahya el gharb;Dar gueddari;Errachidia;Missour;Martil;Bouarfa;Taounate;Anza;Tata;Guercif;Kasba tadla;Houara;Tassoultante;El kelaa des sraghna;Lehri;Amizmiz;El ksiba;Saidate - chichaoua;Ben guerir;Ouarzazate;Berkane;Idelsane;Demnate;Leqliaa;Bhaibah;Sebt ben sassi;Bouabout;Al-aroui;Imzouren;Sidi allal tazi;Essaouira;El borouj- settat;Youssoufia;Taza;Fquih ben salah;Ouazzane;Khenifra;Ain taoujdate;Ain attig;Taroudant;Saidia;El borj - khenifra;Belfaa;Tamesna;El maader el kabir;Selouane;Sidi kacem;Laayoune;Mdiq;Ben ahmed;Khemisset;Aourir (agadir);Tahla;Oulad teima;Jaadar- nador;Mrirt;Tamanarte -tata;Haouzia;Oued zem;Kalaat mgouna;Taourirt;Loudaya;Ait amira;Sefrou;Ain el aouda;Sidi slimane;Guelmim;Arfoud;Fnideq;Tiflet;Azemmour;Beni ammart;Ait aiaaza;Ourika;Boujdour;Azilal;Azrou - ifrane;Bejaad;Ahfir;Zagora;Chefchaouen;Tamansourt;Biougra;Aglou;Ain ech chair;Driouch;Mechra bel ksiri;Oujda;Smara;Dakhla"
+};
+const NV=new Map([["casablanca",{n:"Casablanca",p:0}]]);
+Object.entries(TARIF).forEach(([p,s])=>s.split(";").forEach(n=>NV.set(norm(n.trim()),{n:n.trim(),p:+p})));
+const city=()=>NV.get(norm($("#v").value.trim()));
+function ship(sub){const c=city();if(!c)return null;return(c.p==0||sub>=FREE_FROM)?0:c.p}
+const demo=[
+{id:"BRAS-4DOF",nom:"Kit bras robotique 4 axes pour Arduino",marque:"Keyestudio",categorie:"Robotique",prix:650,prix_barre:790,stock:8,image:"images/bras.jpeg",images:"images/bras.jpeg",description:"Bras mécanique en acrylique à 4 degrés de liberté, piloté par deux joysticks. Idéal pour apprendre la robotique et la programmation Arduino.",specs:"Axes: 4; Servomoteurs: 4; Commande: 2 joysticks; Alimentation: 6 V; Niveau: Débutant"},
+{id:"CNC-3AXES",nom:"Kit CNC 3 axes (Uno, shield, drivers)",marque:"Kuman",categorie:"CNC",prix:520,prix_barre:0,stock:3,image:"images/cnc.jpeg",images:"images/cnc.jpeg",description:"Tout pour monter une machine CNC ou une imprimante 3D : 3 moteurs pas à pas NEMA 17, shield CNC V3, drivers et fins de course.",specs:"Moteurs: 3 × NEMA 17; Drivers: 4 × DRV8825; Carte: Arduino Uno; Fins de course: 3; Niveau: Intermédiaire"},
+{id:"CAR-4WD",nom:"Kit voiture robot 4 roues multifonction",marque:"Lafvin",categorie:"Robotique",prix:480,prix_barre:550,stock:12,image:"images/voiture.jpeg",images:"images/voiture.jpeg",description:"Voiture robot évitant les obstacles et suiveuse de ligne, avec Bluetooth et télécommande infrarouge. Parfait pour projets scolaires et concours.",specs:"Châssis: 4 roues motrices; Capteurs: ultrason + suivi de ligne; Contrôle: Bluetooth, infrarouge; Carte: Arduino Uno; Niveau: Débutant"}];
+let LIV=null,P=[],cart=(()=>{try{return JSON.parse(localStorage.getItem("cart"))||{}}catch(e){return{}}})(),cur=0,timer,S={q:"",cat:"Tous",max:Infinity,stock:false,sort:"pop"};
+
+async function post(d){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(d)});return r.json()}
+async function load(){
+ try{P=API?await (await fetch(API)).json():demo}catch(e){P=demo}
+ P=P.map(p=>({...p,prix:+p.prix,prix_barre:+p.prix_barre||0,stock:+p.stock}));
+ LIV=P.find(p=>p.id=="LIVRAISON")||null;P=P.filter(p=>p.id!="LIVRAISON");
+ Object.keys(cart).forEach(i=>{if(!byId(i))delete cart[i]});const m=Math.max(100,...P.map(p=>p.prix));$("#mx").max=m;if(S.max==Infinity){$("#mx").value=m;S.max=m}
+ render();
+}
+const byId=id=>P.find(p=>String(p.id)==String(id));
+function stockTxt(p){return p.stock<=0?'<span class="out">Épuisé</span>':p.stock<=3?`<span class="low">Plus que ${p.stock} en stock</span>`:'<span class="ok">En stock</span>'}
+function list(){
+ const r=P.filter(p=>(S.cat=="Tous"||p.categorie==S.cat)&&p.prix<=S.max&&(!S.stock||p.stock>0)&&(!S.q||norm([p.nom,p.marque,p.categorie,p.description,p.id].join(" ")).includes(norm(S.q))));
+ if(S.sort=="asc")r.sort((a,b)=>a.prix-b.prix);if(S.sort=="desc")r.sort((a,b)=>b.prix-a.prix);return r;
+}
+function render(){
+ const cats=["Tous",...new Set(P.map(p=>p.categorie))];
+ $("#cats").innerHTML=cats.map(c=>`<button class="${c==S.cat?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+ const r=list();
+ $("#ttl").textContent=S.q?`Résultats pour « ${S.q} »`:S.cat=="Tous"?"Tous les produits":S.cat;
+ $("#cnt").textContent=`${r.length} produit${r.length>1?"s":""}`;$("#mxv").textContent=MAD(S.max);
+ $("#grid").innerHTML=r.length?r.map(p=>`<article class="card">${p.prix_barre>p.prix?`<span class="badge">-${Math.round(100-p.prix/p.prix_barre*100)}%</span>`:""}<button class="im" data-open="${esc(p.id)}" aria-label="Voir ${esc(p.nom)}"><img src="${esc(p.image)}" alt="${esc(p.nom)}" loading="lazy"></button><div class="tx"><small>${esc(p.marque)} · ${esc(p.categorie)}</small><h3 data-open="${esc(p.id)}">${esc(p.nom)}</h3>${stockTxt(p)}<div class="pp"><b>${MAD(p.prix)}</b>${p.prix_barre>p.prix?`<s>${MAD(p.prix_barre)}</s>`:""}</div>${p.stock>0?`<button class="btn" data-add="${esc(p.id)}">Ajouter au panier</button>`:""}</div></article>`).join(""):"<p>Aucun produit ne correspond. Essayez un autre mot ou retirez un filtre.</p>";
+ const f=P.filter(p=>p.image).slice(0,4);if(cur>=f.length)cur=0;
+ $("#slides").innerHTML=f.map((p,i)=>`<div class="slide${i==cur?" on":""}"><div class="ph"><img src="${esc(p.image)}" alt="${esc(p.nom)}"></div><div><h1>${esc(p.nom)}</h1><p>${esc(p.description)}</p><div class="pr">${MAD(p.prix)}</div><button class="btn" data-open="${esc(p.id)}">Voir le produit</button></div></div>`).join("");
+ $("#dots").innerHTML=f.map((_,i)=>`<button class="${i==cur?"on":""}" data-go="${i}" aria-label="Diapo ${i+1}"></button>`).join("");
+ drawCart();
+}
+function openP(id,img){
+ const p=byId(id);if(!p)return;const im=String(p.images||p.image).split("|").map(s=>s.trim()).filter(Boolean);const big=img||im[0];
+ const sp=String(p.specs||"").split(";").map(s=>s.split(":")).filter(a=>a.length>1).map(a=>`<tr><td>${esc(a[0].trim())}</td><td>${esc(a.slice(1).join(":").trim())}</td></tr>`).join("");
+ const rel=P.filter(x=>x.categorie==p.categorie&&x.id!=p.id).slice(0,3);
+ $("#md").innerHTML=`<div class="pd"><button class="x" data-x aria-label="Fermer">✕</button><div><div class="big"><img src="${esc(big)}" alt="${esc(p.nom)}"></div><div class="th">${im.map(s=>`<button class="${s==big?"on":""}" data-th="${esc(p.id)}" data-src="${esc(s)}" aria-label="Photo"><img src="${esc(s)}" alt=""></button>`).join("")}</div></div><div><small>${esc(p.marque)} · Réf. ${esc(p.id)}</small><h2>${esc(p.nom)}</h2>${stockTxt(p)}<div class="pp"><span class="pr">${MAD(p.prix)}</span>${p.prix_barre>p.prix?`<s>${MAD(p.prix_barre)}</s>`:""}</div><p>${esc(p.description)}</p>${sp?`<table class="sp">${sp}</table>`:""}<p>${p.stock>0?`<button class="btn" data-add="${esc(p.id)}">Ajouter au panier</button> `:""}</p>${rel.length?`<small>Dans la même catégorie : ${rel.map(x=>`<a href="#" data-open="${esc(x.id)}">${esc(x.nom)}</a>`).join(" · ")}</small>`:""}</div></div>`;
+ if(!$("#md").open)$("#md").showModal();
+}
+function go(i){const n=document.querySelectorAll(".slide").length;if(!n)return;cur=(i+n)%n;render()}
+function auto(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(()=>go(cur+1),5000)}
+function drawCart(){
+ const ids=Object.keys(cart);let t=0,c=0;
+ $("#lines").innerHTML=ids.length?ids.map(id=>{const p=byId(id);if(!p)return"";t+=p.prix*cart[id];c+=cart[id];return`<div class="line"><span>${esc(p.nom)}<br><small>${MAD(p.prix)}</small></span><span class="q"><button data-q="${esc(id)}:-1" aria-label="Moins">−</button> ${cart[id]} <button data-q="${esc(id)}:1" aria-label="Plus">+</button></span></div>`}).join(""):"<p>Votre panier est vide. Ajoutez un produit pour commencer.</p>";
+ const s=ids.length?ship(t):0,c0=city();
+ $("#sub").textContent=MAD(t);
+ $("#shp").textContent=!ids.length?"—":s===null?($("#v").value.trim()?"Ville non trouvée":"Choisissez votre ville"):s===0?"Gratuite":MAD(s);
+ $("#tot").textContent=MAD(t+(s||0));
+ $("#fb").textContent=!ids.length||(c0&&c0.p==0)?"":t>=FREE_FROM?"Livraison offerte pour cette commande.":`Livraison gratuite dès ${MAD(FREE_FROM)} : plus que ${MAD(FREE_FROM-t)}.`;
+ $("#cb").textContent=`Panier (${c})`;
+ try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-open],[data-add],[data-q],[data-go],[data-cat],[data-th],[data-x]");if(!b)return;
+ const d=b.dataset;if(b.tagName=="A")e.preventDefault();
+ if(d.open)openP(d.open);
+ if(d.th)openP(d.th,d.src);
+ if(d.x!==undefined)$("#md").close();
+ if(d.add){const p=byId(d.add);if((cart[p.id]||0)<p.stock)cart[p.id]=(cart[p.id]||0)+1;drawCart();$("#md").close();toast(p.nom+" ajouté au panier")}
+ if(d.q){const[i,n]=d.q.split(":");cart[i]=(cart[i]||0)+ +n;if(cart[i]<=0)delete cart[i];else if(cart[i]>byId(i).stock)cart[i]=byId(i).stock;drawCart()}
+ if(d.go){go(+d.go);auto()}
+ if(d.cat){S.cat=d.cat;S.q="";$("#q").value="";render()}
+});
+$("#md").addEventListener("click",e=>{if(e.target==$("#md"))$("#md").close()});
+$("#pv").onclick=()=>{go(cur-1);auto()};$("#nx").onclick=()=>{go(cur+1);auto()};
+$("#cb").onclick=()=>$("#drawer").classList.add("open");
+$("#cl").onclick=()=>$("#drawer").classList.remove("open");
+if(TEL){$("#ct").hidden=false;$("#tel").textContent=TEL;$("#tel").href="tel:"+TEL.replace(/\s/g,"")}
+$("#mx").oninput=e=>{S.max=+e.target.value;render()};
+$("#st").onchange=e=>{S.stock=e.target.checked;render()};
+$("#so").onchange=e=>{S.sort=e.target.value;render()};
+$("#q").oninput=e=>{
+ S.q=e.target.value.trim();render();
+ const r=S.q?list().slice(0,5):[];
+ $("#sug").style.display=r.length?"block":"none";
+ $("#sug").innerHTML=r.map(p=>`<button data-open="${esc(p.id)}"><img src="${esc(p.image)}" alt=""><span>${esc(p.nom)}<br><small>${MAD(p.prix)}</small></span></button>`).join("");
+};
+document.addEventListener("click",e=>{if(!e.target.closest(".sb"))$("#sug").style.display="none"});
+$("#go").onclick=async()=>{
+ const items=Object.keys(cart).map(id=>({id,qty:cart[id]}));
+ const sub=items.reduce((a,i)=>a+byId(i.id).prix*i.qty,0),sh=ship(sub),vl=city()?.n||"",em=$("#em").value.trim();
+ const o={action:"order",nom:$("#n").value.trim(),tel:$("#t").value.trim(),ville:vl,adresse:$("#a").value.trim()+(em?` | EMAIL : ${em}`:"")+(sh===null?"":` | LIVRAISON : ${sh?MAD(sh):"gratuite"} | À ENCAISSER : ${MAD(sub+sh)}`),items:sh>0&&LIV?[...items,{id:"LIVRAISON",qty:sh}]:items};
+ if(!items.length)return $("#msg").textContent="Ajoutez au moins un produit au panier.";
+ if(!o.nom||!o.tel||!$("#a").value.trim())return $("#msg").textContent="Renseignez votre nom, téléphone et adresse.";
+ if(!/^(\+212|0)[5-7]\d{8}$/.test(o.tel.replace(/[\s.-]/g,"")))return $("#msg").textContent="Entrez un numéro valide, par exemple 06 12 34 56 78.";
+ if(!vl)return $("#msg").textContent="Choisissez votre ville dans la liste proposée.";
+ if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return $("#msg").textContent="Cette adresse email n’est pas valide.";
+ if(!API)return $("#msg").textContent="Mode démo : ajoutez l’URL Google Apps Script pour recevoir les commandes.";
+ $("#msg").textContent="Envoi en cours…";
+ try{const r=await post(o);if(r.ok){cart={};$("#msg").textContent=`Merci ! Commande envoyée. Total à payer à la livraison : ${MAD(sub+(sh||0))}. Nous vous appelons très vite pour confirmer.${em?" Un email de confirmation vous sera envoyé."  :""}`;await load()}else $("#msg").textContent=r.error||"Erreur, réessayez."}catch(e){$("#msg").textContent="Connexion impossible, réessayez."}
+};
+
+// Admin : ajoutez #admin à la fin de l’adresse du site
+const F=["id","nom","marque","categorie","prix","prix_barre","stock","image","images","description","specs"];
+$("#pf").innerHTML=F.map(k=>`<label>${k}<input id="f_${k}"></label>`).join("");
+function adm(){$("#admin").style.display=location.hash=="#admin"?"block":"none"}
+addEventListener("hashchange",adm);adm();
+$("#lo").onclick=async()=>{
+ if(!API)return $("#orders").textContent="Mode démo : pas de Google Sheet connecté.";
+ const r=await post({action:"orders",key:$("#key").value.trim()});
+ if(!r.ok)return $("#orders").textContent=r.error;
+ $("#orders").innerHTML="<table><tr><th>Date</th><th>Client</th><th>Tél</th><th>Ville</th><th>Adresse</th><th>Articles</th><th>Total</th></tr>"+r.orders.map(o=>`<tr>${o.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")+"</table>";
+};
+$("#sv").onclick=async()=>{
+ if(!API)return $("#am").textContent="Mode démo.";
+ const p={};F.forEach(k=>p[k]=$("#f_"+k).value.trim());
+ const r=await post({action:"save",key:$("#key").value.trim(),product:p});
+ $("#am").textContent=r.ok?"Enregistré.":r.error;if(r.ok)load();
+};
+$("#villes").innerHTML=[...NV.values()].map(c=>`<option value="${c.n}">`).join("");
+$("#v").oninput=drawCart;
+$("#promo").textContent=`Livraison gratuite à Casablanca et dès ${MAD(FREE_FROM)} d’achat partout au Maroc · Paiement à la livraison`;
+$("#tfree").textContent=`À Casablanca, et dès ${MAD(FREE_FROM)} partout au Maroc`;
+$("#shiptxt").innerHTML=`Casablanca : <b>gratuite</b>. Autres villes : de 29 à 42 MAD selon la ville (le tarif s’affiche dans le panier dès que vous choisissez votre ville). <b>Livraison offerte dès ${MAD(FREE_FROM)}</b> d’achat, partout au Maroc.`;
+let tt;function toast(m){const t=$("#toast");t.innerHTML=`<span>${esc(m)}</span> <button id="tv">Voir le panier</button>`;t.classList.add("on");$("#tv").onclick=()=>{t.classList.remove("on");$("#drawer").classList.add("open")};clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3500)}
+addEventListener("scroll",()=>{$("#up").style.display=scrollY>700?"block":"none"},{passive:true});
+$("#up").onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName=="IMG"&&!i.dataset.f){i.dataset.f=1;i.src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Crect width='200' height='150' fill='%23eaf6f6'/%3E%3Ctext x='100' y='80' font-family='sans-serif' font-size='14' fill='%235b7173' text-anchor='middle'%3EPhoto à venir%3C/text%3E%3C/svg%3E"}},true);
+load();auto();
+</script></body></html>
